@@ -101,7 +101,7 @@ return {g,body,upper,head,arms,legs,mark,c,boss,hp:hero?8:boss?22:4,hit:-10,atta
 }
 function pose(f,dt){
 const phase=t/period*pi*2, ease=x=>.5-.5*Math.cos(pi*T.MathUtils.clamp(x,0,1)),arc=(age,rise,duration)=>ease(age/rise)*(1-ease((age-rise)/(duration-rise)))
-let age=t-f.attack,punch=arc(age,.12,.38),duck=arc(t-f.dodge,.135,.39),hit=arc(t-f.hit-.07,.09,.36),side=f.side?1:-1,kick=f.kick?punch:0,wind=f===warn?ease(1.5-(next-t/period))*(1-ease(age/.12))*0:0
+let age=t-f.attack,punch=arc(age,.12,.38),duck=arc(t-f.dodge,.135,.39),hit=arc(t-f.hit-.07,.09,.36),side=f.side?1:-1,kick=f.kick?punch:0,wind=0
 if(f===warn&&t/period<next)wind=ease(1.5-next+t/period)
 let bob=Math.cos(phase),stride=f.walk?Math.sin(t*14):0
 f.g.rotation.y+=Math.atan2(Math.sin(f.aim-f.g.rotation.y),Math.cos(f.aim-f.g.rotation.y))*(1-Math.exp(-24*dt))
@@ -132,7 +132,7 @@ let sum=0
 for(let j=Math.floor(i*step);j<Math.floor((i+1)*step);j++){
 lo+=.023*(a[j]-lo);sum+=Math.abs(lo)+.28*Math.abs(a[j])
 }
-let v=Math.sqrt(sum);flux[i]=Math.max(0,v-prev);prev=v
+let v=Math.sqrt(sum);flux[i]=Math.max(0,v-prev);prev+=.2*(v-prev)
 }
 let best=0,lag=100
 for(let l=67;l<=171;l++){
